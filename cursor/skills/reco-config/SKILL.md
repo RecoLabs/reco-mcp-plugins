@@ -8,7 +8,7 @@ Troubleshoot or reconfigure the Reco MCP server in Cursor. Use when the domain n
 
 - User says "change my Reco domain", "switch Reco environment", "my Reco API key expired", "Reco MCP is not connecting", or "reconfigure Reco".
 - Previously working Reco tools return connection or authentication errors.
-- User wants to switch from one Reco environment to another.
+- User wants to point to a different Reco tenant.
 
 ---
 
@@ -24,16 +24,27 @@ If both exist, the project-level config takes precedence for that workspace.
 
 ### 2. Verify the domain
 
-Ask: "What is your current Reco tenant domain?" Confirm the `RECO_MCP_DOMAIN` value in the config matches. The expected format is `<tenant>.reco.ai`.
+Read the active config file and confirm the default value in `${RECO_MCP_DOMAIN:-<value>}` matches the user's tenant domain. The expected format is `<tenant>.reco.ai`.
 
-If wrong, update the value and restart Cursor.
+To change the domain, replace only the default value:
+
+Before:
+```
+${RECO_MCP_DOMAIN:-oldvalue}
+```
+
+After:
+```
+${RECO_MCP_DOMAIN:-yourcompany.reco.ai}
+```
 
 ### 3. Re-authenticate
 
 If the domain is correct but calls return 401:
 1. Open Reco → **Settings** → **API Keys**
 2. Revoke the old key if compromised, or generate a new one
-3. Update `mcp-remote`'s stored credential — delete `~/.mcp-remote/` cache if present, then reconnect
+3. Delete the `mcp-remote` credential cache: `rm -rf ~/.mcp-remote/`
+4. Restart Cursor — `mcp-remote` will prompt for the new key
 
 ### 4. Test connectivity
 
@@ -43,4 +54,4 @@ After any config change, restart Cursor and verify with:
 list_apps with filter: limit eq 1
 ```
 
-A successful response confirms the server is operational. If still failing, check that the Reco tenant URL is reachable from the machine and that the API key has not been disabled in Reco Settings.
+A successful response confirms the server is operational.

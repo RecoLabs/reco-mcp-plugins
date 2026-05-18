@@ -2,7 +2,7 @@
 
 Reconfigure or troubleshoot the Reco MCP server in Claude Code.
 
-Run this command when: the domain needs to change, your API key expired, you're switching environments, or previously working tools return errors.
+Run this command when: the domain needs to change, your API key expired, you're switching tenants, or previously working tools return errors.
 
 ---
 
@@ -14,18 +14,30 @@ Find the active `.mcp.json`:
 - **Project**: `.mcp.json` in your project root (takes precedence)
 - **Global**: `~/.mcp.json`
 
-Confirm `RECO_MCP_DOMAIN` is correct. The expected format is `yourcompany.reco.ai`.
+Read the file and confirm the default value in `${RECO_MCP_DOMAIN:-<value>}` is correct. The expected format is `<tenant>.reco.ai`.
 
-### 2. Re-authenticate
+### 2. Change the domain
+
+To point to a different tenant, replace only the default value:
+
+Before:
+```
+${RECO_MCP_DOMAIN:-oldvalue}
+```
+
+After:
+```
+${RECO_MCP_DOMAIN:-yourcompany.reco.ai}
+```
+
+Restart Claude Code after saving.
+
+### 3. Re-authenticate
 
 If tools return 401:
 1. Reco → **Settings** → **API Keys** → generate a new key
 2. Delete the `mcp-remote` credential cache: `rm -rf ~/.mcp-remote/`
 3. Restart Claude Code — `mcp-remote` will prompt for the new key
-
-### 3. Switch domains
-
-To point to a different Reco tenant, update `RECO_MCP_DOMAIN` in `.mcp.json` and restart Claude Code.
 
 ### 4. Verify
 

@@ -1,6 +1,6 @@
 # reco-setup
 
-First-time initialization of the Reco MCP server in Cursor. Run this skill when the user wants to connect Reco for the first time, when `RECO_MCP_DOMAIN` is not set, or when Reco tools return connection errors.
+First-time initialization of the Reco MCP server in Cursor. Run this skill when the user wants to connect Reco for the first time, when Reco tools are missing, or when tool calls return connection errors.
 
 ---
 
@@ -14,33 +14,33 @@ First-time initialization of the Reco MCP server in Cursor. Run this skill when 
 
 ## Setup procedure
 
-### Step 1 — Verify the MCP config exists
+### Step 1 — Locate the MCP config file
 
-Check whether `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) contains a `reco` server entry.
+Check whether `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) contains a `reco` server entry with the URL `https://${RECO_MCP_DOMAIN:-not-setup}/mcp`.
 
-If neither exists, guide the user to add the following block to `~/.cursor/mcp.json`:
+If neither exists, tell the user to copy `cursor/mcp.json` from the `reco-mcp-plugins` repo into `~/.cursor/mcp.json`.
 
-```json
-{
-  "mcpServers": {
-    "reco": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://${RECO_MCP_DOMAIN}/mcp"],
-      "env": {
-        "RECO_MCP_DOMAIN": "<your-tenant-domain>"
-      }
-    }
-  }
-}
+### Step 2 — Ask for the tenant domain
+
+Tell the user the Reco MCP server needs to be configured and ask: "What is your Reco tenant domain? It looks like `yourcompany.reco.ai`."
+
+### Step 3 — Apply the domain
+
+In the config file, replace the exact string `not-setup` with the domain the user provided:
+
+Before:
+```
+${RECO_MCP_DOMAIN:-not-setup}
 ```
 
-### Step 2 — Get the tenant domain
+After (example):
+```
+${RECO_MCP_DOMAIN:-yourcompany.reco.ai}
+```
 
-Ask the user: "What is your Reco tenant domain? It looks like `yourcompany.reco.ai`."
+Only change the default value — do not touch any other part of the file.
 
-Replace `<your-tenant-domain>` with the value they provide. The domain format is `<tenant>.reco.ai`.
-
-### Step 3 — Get an API key
+### Step 4 — Get an API key
 
 Direct the user to generate an API key in Reco:
 1. Open Reco → **Settings** → **API Keys**
@@ -49,11 +49,11 @@ Direct the user to generate an API key in Reco:
 
 The MCP connection uses this key as a Bearer token. `mcp-remote` will prompt for it on first connection.
 
-### Step 4 — Restart Cursor
+### Step 5 — Restart Cursor
 
-Tell the user to restart Cursor (or reload the MCP server via the Cursor MCP panel) for the config to take effect.
+Tell the user to restart Cursor (or reload the window via Command Palette → "Developer: Reload Window") for the config to take effect.
 
-### Step 5 — Verify
+### Step 6 — Verify
 
 After restart, confirm the `reco` server appears in the Cursor MCP panel (green/connected). Then verify by calling:
 
