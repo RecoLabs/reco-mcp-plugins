@@ -10,33 +10,27 @@ Run this command when: Reco is not yet configured, tools are missing, or you get
 
 ### 1. Locate the MCP config
 
-Claude Code reads MCP servers from `.mcp.json` in your project root (or your home directory).
+Check for `.mcp.json` in your project root or `~/.mcp.json` globally. It should contain a `reco` server entry with `https://${RECO_MCP_DOMAIN:-not-setup}/mcp`.
 
-If a `.mcp.json` doesn't exist in your project, create one with:
+If it doesn't exist, copy `claude/.mcp.json` from the `reco-mcp-plugins` repo into your project root.
 
-```json
-{
-  "mcpServers": {
-    "reco": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://${RECO_MCP_DOMAIN}/mcp"],
-      "env": {
-        "RECO_MCP_DOMAIN": "<your-tenant-domain>"
-      }
-    }
-  }
-}
+### 2. Apply your tenant domain
+
+Ask the user: "What is your Reco tenant domain? It looks like `yourcompany.reco.ai`."
+
+In the config file, replace the exact string `not-setup` with the domain:
+
+Before:
+```
+${RECO_MCP_DOMAIN:-not-setup}
 ```
 
-### 2. Set your tenant domain
-
-Replace `<your-tenant-domain>` with your Reco domain. It looks like `yourcompany.reco.ai`.
-
-You can also export it as an environment variable before starting Claude Code:
-
-```bash
-export RECO_MCP_DOMAIN=yourcompany.reco.ai
+After (example):
 ```
+${RECO_MCP_DOMAIN:-yourcompany.reco.ai}
+```
+
+Only change the default value — do not touch any other part of the file.
 
 ### 3. Generate an API key
 
@@ -44,9 +38,13 @@ In Reco: **Settings** → **API Keys** → **Generate API key**.
 
 Copy the key — it is only shown once. `mcp-remote` will prompt for it on first connection.
 
-### 4. Verify
+### 4. Restart Claude Code
 
-Restart Claude Code and confirm the `reco` MCP server appears as connected. Then verify:
+Restart Claude Code for the config change to take effect.
+
+### 5. Verify
+
+Confirm the `reco` MCP server appears as connected, then verify:
 
 > "List my apps with limit 1"
 
