@@ -1,0 +1,17 @@
+{
+  "name": "reco-marketplace",
+  "owner": {
+    "name": "Reco",
+    "email": "support@reco.ai"
+  },
+  "metadata": {
+    "description": "Reco SaaS security plugins for AI coding assistants"
+  },
+  "plugins": [
+    {
+      "name": "reco",
+      "source": "cursor",
+      "description": "Reco SaaS & AI security — query app risks, shadow IT, AI agents, user posture, and access events directly from Cursor"
+    }
+  ]
+}

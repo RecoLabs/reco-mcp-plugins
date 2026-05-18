@@ -1,6 +1,6 @@
 ---
 description: Surface current HIGH and CRITICAL security risks across the environment
-argument-hint: Optional minimum severity — LOW, MEDIUM, HIGH, or CRITICAL (default: HIGH)
+argument-hint: "Optional minimum severity - LOW, MEDIUM, HIGH, or CRITICAL (default: HIGH)"
 ---
 
 # List Risks
