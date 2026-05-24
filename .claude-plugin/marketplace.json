@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "reco",
+  "description": "Reco MCP plugins for Claude Code — connects to the Reco SaaS security platform",
+  "owner": {
+    "name": "Reco",
+    "email": "support@reco.ai"
+  },
+  "plugins": [
+    {
+      "name": "reco",
+      "description": "Reco SaaS & AI security — query app risks, shadow IT, AI agents, user posture, and access events directly from Claude Code",
+      "author": {
+        "name": "Reco",
+        "email": "support@reco.ai"
+      },
+      "category": "security",
+      "source": "./claude",
+      "homepage": "https://reco.ai"
+    }
+  ]
+}
