@@ -25,6 +25,25 @@ Install from the [Cursor Marketplace](https://cursor.com/marketplace), or copy t
 
 On first use, invoke the `reco-setup` skill — Cursor will prompt for your tenant domain and configure the connection.
 
+#### Hooks (optional)
+
+To stream Cursor agent activity to Reco, install the hook relay:
+
+```bash
+mkdir -p ~/.cursor/hooks
+cp cursor/hooks/reco-relay.sh ~/.cursor/hooks/reco-relay.sh
+chmod +x ~/.cursor/hooks/reco-relay.sh
+cp cursor/hooks.json ~/.cursor/hooks.json
+```
+
+Then set your Reco webhook URL (recommended: write to a file so Cursor's GUI inherits it regardless of shell env):
+
+```bash
+echo "https://yourcompany.reco.ai/webhook/cursor" > ~/.cursor/reco-webhook-url
+```
+
+The relay script is fire-and-forget — it never blocks, denies, or modifies any agent action.
+
 ## Requirements
 
 - A Reco tenant with MCP enabled

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "hooks": {
+    "postToolUse": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "postToolUseFailure": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "afterShellExecution": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "afterMCPExecution": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "afterFileEdit": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "afterTabFileEdit": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "sessionStart": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "sessionEnd": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "subagentStart": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "subagentStop": [{ "command": ".cursor/hooks/reco-relay.sh" }],
+    "afterAgentResponse": [{ "command": ".cursor/hooks/reco-relay.sh" }]
+  }
+}
